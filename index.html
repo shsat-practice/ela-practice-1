@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHSAT Practice — English Language Arts (Reading Set)</title>
+<style>
+:root{
+  --ink:#16202e; --ink-soft:#5a6579; --ink-faint:#8b94a5;
+  --rule:#dde3ec; --canvas:#eef1f6; --card:#fff;
+  --accent:#1f5aa8; --accent-soft:#e9f0fa; --accent-deep:#16416f;
+  --amber:#8a6114; --amber-bg:#fdf3dd; --amber-line:#e7cf9a;
+  --danger:#b42318; --ok:#15803d;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--ui);
+     font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.wrap.wide{max-width:1400px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff}
+.bar-in{max-width:1400px;margin:0 auto;padding:12px 24px;display:flex;
+        align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:14px;font-weight:600;letter-spacing:.02em}
+.brand span{color:#93a3bb;font-weight:500}
+.count{font-size:14px;color:#c2ccdb;font-variant-numeric:tabular-nums}
+.track{height:3px;background:#0d1725}
+.track i{display:block;height:100%;background:#5b9bd8;transition:width .25s ease}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;
+      padding:32px 40px;margin:26px 0}
+h1{font-size:28px;line-height:1.25;margin:0 0 14px}
+h2{font-size:16px;font-weight:700;margin:24px 0 10px}
+.lede{color:var(--ink-soft);margin:0 0 20px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.qnum{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--ink-faint)}
+.badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+       color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-line);
+       padding:2px 8px;border-radius:4px}
+
+/* ---------- split layout ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;
+       align-items:start;margin:22px 0}
+.pane{background:var(--card);border:1px solid var(--rule);border-radius:10px;
+      display:flex;flex-direction:column;min-height:0}
+.pane.passage{position:sticky;top:64px;max-height:calc(100vh - 92px)}
+.pane.qs{padding:28px 32px}
+.ptabs{display:flex;gap:3px;padding:7px 8px 0;border-bottom:1px solid var(--rule);
+       flex-wrap:wrap;flex:none;background:#f7f9fc;border-radius:10px 10px 0 0}
+.ptab{flex:none;border:1px solid transparent;border-bottom:none;background:none;
+      padding:7px 10px;border-radius:7px 7px 0 0;font-size:12px;font-weight:600;
+      color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+.ptab:hover{background:#eef2f8;color:var(--ink)}
+.ptab.on{background:#fff;border-color:var(--rule);color:var(--ink);
+         box-shadow:0 1px 0 #fff;margin-bottom:-1px}
+.ptab.done{color:var(--ink-faint);cursor:not-allowed;opacity:.65}
+.ptab.done:hover{background:none;color:var(--ink-faint)}
+.ptab .lk{font-size:11px;margin-right:4px}
+.pbody{overflow-y:auto;padding:22px 30px 28px;font-family:var(--serif);
+       font-size:16.5px;line-height:1.62;flex:1;min-height:0}
+.pnotice{margin:0 0 14px;padding:9px 13px;border-radius:7px;background:var(--amber-bg);
+         border:1px solid var(--amber-line);font-family:var(--ui);font-size:13px;
+         color:var(--amber);display:flex;justify-content:space-between;gap:10px;
+         align-items:center;flex-wrap:wrap}
+.pnotice button{border:1px solid var(--amber-line);background:#fff;color:var(--amber);
+       border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
+
+/* ---------- passage typography ---------- */
+.ptitle{text-align:center;font-size:19px;margin:6px 0 2px;font-family:var(--serif)}
+.byline{text-align:center;font-style:italic;margin-bottom:16px;font-size:15px}
+.phead{font-size:15.5px;font-style:italic;margin:20px 0 6px}
+.pintro{font-style:italic;border-left:3px solid var(--rule);padding-left:14px;
+        margin:6px 0 18px;color:#39445a}
+.ppara{margin:11px 0;display:flex;gap:10px;align-items:flex-start}
+.pnum{flex:none;width:20px;font-weight:700;font-size:13px;color:var(--ink-faint);
+      font-family:var(--ui);padding-top:3px}
+.pcredit,.pnote{font-size:13.5px;color:var(--ink-soft);font-style:italic;margin:12px 0 0}
+.pnote{font-style:normal}
+.stanza{margin:16px 0}
+.pline{display:flex;gap:12px}
+.lnum{flex:none;width:22px;text-align:right;color:var(--ink-faint);font-size:12.5px;
+      font-family:var(--ui);padding-top:3px}
+.pfig{margin:20px 0;text-align:center}
+.pfig svg{max-width:100%;height:auto}
+.pfig img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
+
+/* ---------- question body ---------- */
+.stem{font-size:18.5px;line-height:1.58}
+.stem p{margin:0 0 12px}
+.stem ul{margin:10px 0 12px;padding-left:22px}
+.stem blockquote{margin:12px 0;padding:12px 16px;background:#f7f9fc;
+       border-left:3px solid #c3ccd9;border-radius:0 6px 6px 0;font-family:var(--serif);
+       font-size:17px;line-height:1.55}
+.disp{text-align:center;margin:18px 0;font-size:19px}
+.disp.stack{line-height:2}
+.qfig{text-align:center;margin:16px 0}
+.qfig img{max-width:min(100%,470px);height:auto}
+.frac{display:inline-block;vertical-align:middle;text-align:center;
+      font-size:.92em;line-height:1.15;margin:0 2px}
+.frac .num{display:block;padding:0 3px}
+.frac .den{display:block;border-top:1px solid currentColor;padding:0 3px}
+.ovl{border-top:1px solid currentColor}
+sup{font-size:.72em;vertical-align:super;line-height:0}
+sub{font-size:.72em;vertical-align:sub;line-height:0}
+.tbl-title{text-align:center;font-size:14.5px;margin-bottom:7px;font-weight:600}
+table.data{border-collapse:collapse;margin:0 auto 14px}
+table.data th,table.data td{border:1px solid var(--ink);padding:5px 14px;
+      font-size:15px;text-align:center}
+
+/* ---------- choices ---------- */
+.choices{margin-top:22px;display:flex;flex-direction:column;gap:9px}
+.choice{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+        background:#fff;border:1.5px solid var(--rule);border-radius:8px;
+        padding:13px 16px;cursor:pointer;font-size:17.5px;line-height:1.5;color:var(--ink);
+        transition:border-color .12s,background .12s}
+.choice:hover{border-color:#b9c4d4;background:#fafbfd}
+.choice .ltr{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid #c3ccd9;
+        display:flex;align-items:center;justify-content:center;font-size:13.5px;
+        font-weight:700;color:var(--ink-soft);margin-top:1px}
+.choice.on{border-color:var(--accent);background:var(--accent-soft)}
+.choice.on .ltr{background:var(--accent);border-color:var(--accent);color:#fff}
+.choice:focus-visible{outline:3px solid #9dc3ec;outline-offset:2px}
+
+/* ---------- actions ---------- */
+.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;
+      margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
+.note{font-size:13px;color:var(--ink-faint);max-width:380px}
+.btns{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:none;border-radius:8px;padding:13px 24px;font-size:16px;font-weight:600;
+     cursor:pointer;transition:background .12s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-deep)}
+.btn-ghost{background:none;color:var(--ink-soft);border:1.5px solid var(--rule);
+     padding:12px 18px}
+.btn-ghost:hover{background:#f3f5f9;color:var(--ink)}
+.btn:focus-visible{outline:3px solid #9dc3ec;outline-offset:2px}
+.arrow{width:60px;height:60px;border-radius:50%;border:none;background:var(--accent);
+     color:#fff;font-size:27px;line-height:1;cursor:pointer;display:flex;
+     align-items:center;justify-content:center;transition:background .12s,transform .12s}
+.arrow:hover{background:var(--accent-deep);transform:translateX(2px)}
+.arrow.finish{background:var(--ok)}
+.arrow.finish:hover{background:#136c34;transform:none}
+.arrow:focus-visible{outline:3px solid #9dc3ec;outline-offset:3px}
+
+/* ---------- start / results ---------- */
+.rules{list-style:none;padding:0;margin:0 0 6px}
+.rules li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);
+      font-size:16px;color:var(--ink-soft)}
+.rules li:last-child{border-bottom:none}
+.rules b{color:var(--ink);font-weight:650;flex:none;width:150px}
+.qbox{margin:16px 0;padding:14px 18px;background:#f6f8fb;border-left:3px solid #c3ccd9;
+     border-radius:0 6px 6px 0;line-height:1.6}
+.picks{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.pick{flex:1;min-width:210px;text-align:left;background:#fff;border:1.5px solid var(--rule);
+      border-radius:10px;padding:16px 18px;cursor:pointer;transition:border-color .12s,background .12s}
+.pick:hover{border-color:var(--accent);background:var(--accent-soft)}
+.pick b{display:block;font-size:17px;margin-bottom:3px}
+.pick span{font-size:13.5px;color:var(--ink-faint)}
+.stats{display:flex;gap:34px;margin:6px 0 22px;flex-wrap:wrap}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint)}
+.stat .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+table.sheet{width:100%;border-collapse:collapse;margin-top:6px}
+table.sheet th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
+      color:var(--ink-faint);border-bottom:1.5px solid var(--rule);padding:8px 10px}
+table.sheet td{border-bottom:1px solid #eef1f6;padding:8px 10px;font-size:15.5px;
+      font-variant-numeric:tabular-nums}
+table.sheet td.q{color:var(--ink-faint);width:52px}
+.blank{color:var(--danger);font-weight:650}
+.right{color:var(--ok);font-weight:650}
+.wrong{color:var(--danger);font-weight:650}
+.missed{font-size:16.5px;font-weight:600;color:var(--danger);margin:0 0 4px;
+      font-variant-numeric:tabular-nums;line-height:1.6}
+.sheetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 26px}
+@media(max-width:800px){.sheetgrid{grid-template-columns:1fr}}
+
+/* ---------- dialog / print ---------- */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(16,24,38,.55);
+      display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-card{background:#fff;border-radius:12px;padding:26px 28px;max-width:430px;width:100%;
+      box-shadow:0 18px 50px rgba(10,18,32,.3)}
+.modal-card h3{margin:0 0 8px;font-size:18px}
+.modal-card p{margin:0 0 20px;color:var(--ink-soft);font-size:15px}
+.modal-btns{display:flex;justify-content:flex-end;gap:10px}
+.printhead{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.ph-title{font-size:15px;font-weight:700}
+.ph-meta{font-size:13px;color:var(--ink-soft);margin-top:3px}
+.namefield{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.namefield label{font-size:13px;font-weight:600;color:var(--ink-soft);width:104px}
+.namefield input{flex:1;min-width:210px;max-width:300px;font-family:var(--ui);font-size:15px;
+      padding:8px 12px;border:1.5px solid #c3ccd9;border-radius:8px}
+.namefield input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tip{font-size:12.5px;color:var(--ink-faint);margin-top:10px}
+
+@media(max-width:900px){
+  .split{grid-template-columns:1fr}
+  .pane.passage{position:static;max-height:52vh}
+  .pane.qs{padding:22px 20px}
+}
+@media(max-width:640px){
+  .card{padding:22px 18px}
+  .bar-in{padding:9px 14px}.wrap{padding:0 12px}
+  h1{font-size:22px}.stem,.choice{font-size:16.5px}
+  .actions{flex-direction:column;align-items:stretch}
+  .btns{justify-content:space-between}.note{max-width:none}
+  .arrow{width:54px;height:54px;font-size:25px}
+  .rules b{width:auto}
+  .rules li{flex-direction:column;gap:2px}
+}
+@media print{
+  @page{margin:14mm}
+  .bar,.track,.actions,.noprint,.modal,.namefield{display:none!important}
+  body{background:#fff;font-size:12px}
+  .wrap{max-width:none;padding:0}
+  .card{border:none;margin:0;padding:0;border-radius:0}
+  h1{font-size:18px;margin-bottom:6px}
+  h2{font-size:13px;margin:14px 0 6px}
+  .stats{gap:24px;margin:4px 0 12px}.stat .v{font-size:19px}
+  .sheetgrid{gap:0 18px}
+  table.sheet td,table.sheet th{padding:2.5px 7px;font-size:11px}
+  tr{page-break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <div class="brand">SHSAT Practice <span id="secname"></span></div>
+    <div class="count" id="count"></div>
+  </div>
+</header>
+<div class="track" id="track" hidden><i id="trackbar" style="width:0%"></i></div>
+<main id="app"></main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-h">
+  <div class="modal-card">
+    <h3 id="modal-h">Are you sure?</h3>
+    <p id="modal-p"></p>
+    <div class="modal-btns">
+      <button class="btn btn-ghost" id="modal-no">Cancel</button>
+      <button class="btn btn-primary" id="modal-yes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var DATA = {"sections": [{"key": "ela", "label": "English Language Arts", "items": [{"sec": "ela", "n": "1", "src": "1", "text": "beston", "fig": null, "type": "mc", "stem": "<p>In paragraph 4, the phrase &ldquo;a household god, and a friend&rdquo; conveys the idea that</p>", "choices": [{"l": "A", "h": "the fireplace proved to be the most practical and reliable feature of the small house."}, {"l": "B", "h": "the author knew that his unusual heating arrangement would strike other people as foolish."}, {"l": "C", "h": "the fire came to mean something to the author beyond its usefulness in heating the house."}, {"l": "D", "h": "the author came to prefer the company of the fire to that of the few people nearby."}], "answer": "C"}, {"sec": "ela", "n": "2", "src": "2", "text": "beston", "fig": null, "type": "mc", "stem": "<p>Read these sentences from paragraph 2.</p><blockquote>When I began to build, I had no notion whatever of using the house as a dwelling place. I simply wanted a place to come to in the summer, one cosy enough to be visited in winter could I manage to get down.</blockquote><p>The sentences contribute to the overall structure of the excerpt by</p>", "choices": [{"l": "E", "h": "establishing an intention that the author states plainly and that the end of the excerpt reverses."}, {"l": "F", "h": "showing that the author&rsquo;s plans for the house changed while the carpenters were at work."}, {"l": "G", "h": "introducing a desire for solitude that grows more important as the excerpt goes on."}, {"l": "H", "h": "emphasizing the author&rsquo;s uncertainty about whether he could reach the house in winter."}], "answer": "E"}, {"sec": "ela", "n": "3", "src": "3", "text": "beston", "fig": null, "type": "mc", "stem": "<p>The author&rsquo;s description of the windows in paragraph 3 reveals that he</p>", "choices": [{"l": "A", "h": "regarded the number of windows as a mistake that he corrected by adding shutters."}, {"l": "B", "h": "wanted the rooms to feel as open to the weather as possible at all times."}, {"l": "C", "h": "preferred the eastern view of the sea to the western view of the marshes."}, {"l": "D", "h": "valued being able to control how much of the outdoors came into the house."}], "answer": "D"}, {"sec": "ela", "n": "4", "src": "4", "text": "beston", "fig": null, "type": "mc", "stem": "<p>How does the location of the house affect the author&rsquo;s daily life, as described in paragraph 5?</p>", "choices": [{"l": "E", "h": "Because the sandy trail is unreliable, he depends primarily on a neighbour&rsquo;s horse and cart."}, {"l": "F", "h": "Because the dunes are hard to cross, he does without fresh food such as milk and eggs."}, {"l": "G", "h": "Having no road to reach the house, he must carry most of his supplies in on foot."}, {"l": "H", "h": "Living so far from the village, he must go without supplies for weeks at a time."}], "answer": "G"}, {"sec": "ela", "n": "5", "src": "5", "text": "beston", "fig": null, "type": "mc", "stem": "<p>Which sentence from paragraph 6 best supports the idea that the author&rsquo;s surroundings separate him from human society while immersing him in the natural world?</p>", "choices": [{"l": "A", "h": "&ldquo;The top of the mound I built on stands scarce twenty feet above high-water mark, and only thirty in from the great beach.&rdquo;"}, {"l": "B", "h": "&ldquo;The coast guards at Nauset, a scant two miles away, were my only neighbours.&rdquo;"}, {"l": "C", "h": "&ldquo;North, and north alone, had I touch with human things.&rdquo;"}, {"l": "D", "h": "&ldquo;On its solitary dune my house faced the four walls of the world.&rdquo;"}], "answer": "D"}, {"sec": "ela", "n": "6", "src": "6", "text": "beston", "fig": null, "type": "mc", "stem": "<p>Read this sentence from paragraph 7.</p><blockquote>The world to-day is sick to its thin blood for lack of elemental things, for fire before the hands, for water welling from the earth, for air, for the dear earth itself underfoot.</blockquote><p>How does the sentence develop a central idea of the excerpt?</p>", "choices": [{"l": "E", "h": "It emphasizes that modern comforts have weakened people&rsquo;s ability to endure hardship outdoors."}, {"l": "F", "h": "It explains that the author moved to the beach in order to recover his own health."}, {"l": "G", "h": "It claims that people today live cut off from the basic forces of the natural world."}, {"l": "H", "h": "It argues that people can recover their well-being only by giving up modern conveniences."}], "answer": "G"}, {"sec": "ela", "n": "7", "src": "7", "text": "beston", "fig": null, "type": "mc", "stem": "<p>The sensory language &ldquo;the arched sky has an ocean vastness&rdquo; and &ldquo;the clouds are now of ocean, now of earth&rdquo; in paragraph 1 conveys</p>", "choices": [{"l": "A", "h": "the way the landscape changes in appearance as weather moves between sea and land."}, {"l": "B", "h": "the scale of the place and the way sea and sky seem to run together there."}, {"l": "C", "h": "the author&rsquo;s doubt that he could live comfortably in so open and exposed a place."}, {"l": "D", "h": "the impression that the ocean is so vast that the land beside it hardly matters."}], "answer": "B"}, {"sec": "ela", "n": "8", "src": "8", "text": "beston", "fig": null, "type": "mc", "stem": "<p>The author develops his point of view toward the house and the beach chiefly by</p>", "choices": [{"l": "E", "h": "tracing how his expectations of the house change as he grows familiar with the beach."}, {"l": "F", "h": "contrasting his own life on the dune with the lives of the villagers who live inland."}, {"l": "G", "h": "listing the hardships of each winter in order to show how much he was able to endure."}, {"l": "H", "h": "describing plain, practical details and then revealing what those details came to mean to him."}], "answer": "H"}, {"sec": "ela", "n": "9", "src": "9", "text": "workgangs", "fig": null, "type": "mc", "stem": "<p>Which line from the poem most directly expresses the speaker&rsquo;s sense of belonging to the people he describes?</p>", "choices": [{"l": "A", "h": "&ldquo;how the hands of the work gangs smelled of hope.&rdquo; (line 21)"}, {"l": "B", "h": "&ldquo;the night watchmen stuff their pipes with dreams&mdash;&rdquo; (line 27)"}, {"l": "C", "h": "&ldquo;people who must sing or die;&rdquo; (line 41)"}, {"l": "D", "h": "&ldquo;these are my people.&rdquo; (line 43)"}], "answer": "D"}, {"sec": "ela", "n": "10", "src": "10", "text": "workgangs", "fig": null, "type": "mc", "stem": "<p>Read lines 5&ndash;12 from the first stanza.</p><div class=\"qquote\">I came from Fargo with a load of wheat up to the danger line. I came from Omaha with a load of shorthorns and they splintered my boards. I came from Detroit heavy with a load of flivvers. I carried apples from the Hood river last year and this year bunches of bananas from Florida; they look for me with watermelons from Mississippi next year.</div><p>How do these lines contribute to the poem&rsquo;s portrayal of work?</p>", "choices": [{"l": "E", "h": "They emphasize the damage that the heavy loads have caused to some of the box cars."}, {"l": "F", "h": "They suggest that the box cars&rsquo; journeys are motivated chiefly by a desire to visit unfamiliar places."}, {"l": "G", "h": "They emphasize the continuing movement of different goods among distant parts of the country."}, {"l": "H", "h": "They suggest that transporting farm goods requires more effort than transporting manufactured goods."}], "answer": "G"}, {"sec": "ela", "n": "11", "src": "11", "text": "workgangs", "fig": null, "type": "mc", "stem": "<p>What is the primary effect of personifying both the box cars and the tools in the first two stanzas?</p>", "choices": [{"l": "A", "h": "It suggests that the objects understand the workers&rsquo; hopes more clearly than the workers themselves do."}, {"l": "B", "h": "It gives a voice to the labor performed with these objects, which might otherwise go unnoticed."}, {"l": "C", "h": "It emphasizes that the tools, unlike the box cars, are damaged by the tasks they perform."}, {"l": "D", "h": "It establishes that the box cars and tools share the night watchmen&rsquo;s ability to reflect on the meaning of life."}], "answer": "B"}, {"sec": "ela", "n": "12", "src": "12", "text": "workgangs", "fig": null, "type": "mc", "stem": "<p>How does the discussion of sleep in lines 34&ndash;39 contribute to the poem&rsquo;s meaning?</p>", "choices": [{"l": "E", "h": "It presents sleep as a universal source of rest that endures despite life&rsquo;s losses and uncertainties."}, {"l": "F", "h": "It suggests that sleep is valuable chiefly because it restores the strength needed for another day&rsquo;s labor."}, {"l": "G", "h": "It implies that the workers&rsquo; exhaustion eventually prevents them from remembering their own histories."}, {"l": "H", "h": "It portrays sleep as a substitute for the songs and dreams that give the workers&rsquo; lives meaning."}], "answer": "E"}, {"sec": "ela", "n": "13", "src": "13", "text": "workgangs", "fig": null, "type": "mc", "stem": "<p>Read lines 24&ndash;27 from the third stanza.</p><div class=\"qquote\">in the night on the mile long sidetracks, in the night where the hammers and shovels sleep in corners, the night watchmen stuff their pipes with dreams&mdash;</div><p>How do the lines contribute to the development of ideas in the stanza?</p>", "choices": [{"l": "A", "h": "They show that the night watchmen are neglecting their duties by sleeping in the corners of the shop."}, {"l": "B", "h": "They shift the poem&rsquo;s focus away from the night watchmen and back to the box cars and the tools."}, {"l": "C", "h": "They return to the settings of the first two stanzas, linking the box cars and tools to the night watchmen."}, {"l": "D", "h": "They reveal that the night watchmen are the ones speaking the box cars&rsquo; lines in the first stanza."}], "answer": "C"}, {"sec": "ela", "n": "14", "src": "14", "text": "workgangs", "fig": null, "type": "mc", "stem": "<p>Read lines 40&ndash;43 from the poem.</p><div class=\"qquote\">People singing; people with song mouths connecting with song hearts; people who must sing or die; people whose song hearts break if there is no song mouth; these are my people.</div><p>What does the image of &ldquo;song hearts&rdquo; that &ldquo;break if there is no song mouth&rdquo; suggest about the people?</p>", "choices": [{"l": "E", "h": "They lose their voices after singing through long days of hard physical work."}, {"l": "F", "h": "They are deeply harmed when they have no way to express what they feel."}, {"l": "G", "h": "They would rather sing together than accept the rest that sleep provides."}, {"l": "H", "h": "They are tired of singing the same old songs that everyone already knows."}], "answer": "F"}, {"sec": "ela", "n": "15", "src": "15", "text": "workgangs", "fig": null, "type": "mc", "stem": "<p>Which statement best describes a central theme of the poem?</p>", "choices": [{"l": "A", "h": "The demanding routines of work leave people little opportunity to reflect on their lives."}, {"l": "B", "h": "Despite the demands of labor, working people retain their hopes, dreams, and need for expression."}, {"l": "C", "h": "The opportunity to rest matters more to workers than the chance to express their feelings."}, {"l": "D", "h": "The varied journeys of box cars reveal that transportation is more meaningful than other kinds of labor."}], "answer": "B"}, {"sec": "ela", "n": "16", "src": "16", "text": "workgangs", "fig": null, "type": "mc", "stem": "<p>Read lines 17&ndash;21 from the poem.</p><div class=\"qquote\">Then the hammer heads talk to the handles, then the scoops of the shovels talk, how the day&rsquo;s work nicked and trimmed them, how they swung and lifted all day, how the hands of the work gangs smelled of hope.</div><p>What impact do the phrases &ldquo;lifted all day&rdquo; and &ldquo;smelled of hope&rdquo; have on the meaning of the poem?</p>", "choices": [{"l": "E", "h": "They suggest that the workers&rsquo; hope comes from knowing that their tasks are nearly finished."}, {"l": "F", "h": "They show that the tools, rather than the workers, are the ones that feel hopeful at night."}, {"l": "G", "h": "They imply that the workers&rsquo; long hours of labor have begun to wear down their hope."}, {"l": "H", "h": "They set the physical strain of the day&rsquo;s labor against the hope the workers still carry."}], "answer": "H"}, {"sec": "ela", "n": "17", "src": "17", "text": null, "fig": null, "type": "mc", "stem": "<p>Read this paragraph.</p><div class=\"qquote\">(1)&nbsp;The Brooklyn Bridge has drawn visitors from around the world since it opened in 1883. (2)&nbsp;Spanning the East River with its distinctive stone towers, engineers completed the bridge after fourteen years of work. (3)&nbsp;Its designer, John Roebling, died before construction began, and his son Washington took over the project. (4)&nbsp;Today, the bridge carries thousands of pedestrians and cyclists across the river every day.</div><p>Which sentence contains an error in its construction and should be revised?</p>", "choices": [{"l": "A", "h": "sentence 1"}, {"l": "B", "h": "sentence 2"}, {"l": "C", "h": "sentence 3"}, {"l": "D", "h": "sentence 4"}], "answer": "B"}, {"sec": "ela", "n": "18", "src": "18", "text": null, "fig": null, "type": "mc", "stem": "<p>Read this sentence.</p><div class=\"qquote\">After the storm knocked out power to the neighborhood, the mayor <b>made it known to everyone who lived in the area that help was on the way</b>.</div><p>Which revision uses the most precise language for the words <b>made it known to everyone who lived in the area that help was on the way</b>?</p>", "choices": [{"l": "E", "h": "told people things about the situation"}, {"l": "F", "h": "let the neighborhood know about the help"}, {"l": "G", "h": "assured residents that crews were coming"}, {"l": "H", "h": "communicated with everybody nearby"}], "answer": "G"}, {"sec": "ela", "n": "19", "src": "19", "text": null, "fig": null, "type": "mc", "stem": "<p>Read this paragraph.</p><div class=\"qquote\">The Harlem Renaissance began in the 1920s and reshaped American art and literature, the movement drew writers, musicians, and painters to a few square miles of upper Manhattan. Langston Hughes published his first poems during these years. Zora Neale Hurston collected folklore across the South and brought it into her fiction. The music of the period, including the work of Duke Ellington, still fills concert halls today.</div><p>Which revision corrects the run-on sentence in the paragraph?</p>", "choices": [{"l": "A", "h": "literature, and the movement"}, {"l": "B", "h": "literature; drawing writers"}, {"l": "C", "h": "Hughes, publishing his"}, {"l": "D", "h": "period; including the work"}], "answer": "A"}, {"sec": "ela", "n": "20", "src": "20", "text": null, "fig": null, "type": "mc", "stem": "<p>Read this paragraph.</p><div class=\"qquote\">(1)&nbsp;The city council met with the planning committee to discuss the proposed bike lane. (2)&nbsp;After two hours of debate, they voted to delay the decision until spring. (3)&nbsp;Several residents who had waited through the entire meeting left without speaking. (4)&nbsp;The council promised to publish a full summary of the discussion within a week.</div><p>Which sentence contains an error in its construction and should be revised?</p>", "choices": [{"l": "E", "h": "sentence 1"}, {"l": "F", "h": "sentence 2"}, {"l": "G", "h": "sentence 3"}, {"l": "H", "h": "sentence 4"}], "answer": "F"}]}], "texts": {"beston": {"label": "The Outermost House", "html": "<h3 class=\"ptitle\">Excerpt from <i>The Outermost House</i></h3><div class=\"byline\">by Henry Beston</div><p class=\"pintro\">Eastham Beach lies on the outer arm of Cape Cod, in Massachusetts, where a long wall of sand dunes stands between the Atlantic Ocean and the marshes behind it. In this excerpt, the author describes the small house he built there.</p><p class=\"ppara\"><span class=\"pnum\">1</span><span>Outermost cliff and solitary dune, the plain of ocean and the far, bright rims of the world, meadow land and marsh and ancient moor: this is Eastham; this the outer Cape. Sun and moon rise here from the sea, the arched sky has an ocean vastness, the clouds are now of ocean, now of earth. Having known and loved this land for many years, it came about that I found myself free to visit there, and so I built myself a house upon the beach.</span></p><p class=\"ppara\"><span class=\"pnum\">2</span><span>My house stood by itself atop a dune, a little less than halfway south on Eastham bar. I drew the home-made plans for it myself and it was built for me by a neighbour and his carpenters. When I began to build, I had no notion whatever of using the house as a dwelling place. I simply wanted a place to come to in the summer, one cosy enough to be visited in winter could I manage to get down. I called it the Fo&rsquo;castle.<sup>1</sup> It consisted of two rooms, a bedroom and a kitchen-living room, and its dimensions over all were but twenty by sixteen. A brick fireplace with its back to the wall between rooms heated the larger space and took the chill off the bedroom, and I used a two-burner oil stove when cooking.</span></p><p class=\"ppara\"><span class=\"pnum\">3</span><span>My neighbour built well. The house, even as I hoped, proved compact and strong, and it was easy to run and easy to heat. The larger room was sheathed, and I painted the wainscoting and the window frames a kind of buff-fawn&mdash;a good fo&rsquo;castle colour. The house showed, perhaps, a somewhat amateur enthusiasm for windows. I had ten. In my larger room I had seven; a pair to the east opening on the sea, a pair to the west commanding the marshes, a pair to the south, and a small &ldquo;look-see&rdquo; in the door. Seven windows in one room perched on a hill of sand under an ocean sun&mdash;the words suggest cross-lights and a glare; a fair misgiving, and one I countered by the use of wooden shutters originally meant for winter service but found necessary through the year. By arranging these I found I could have either the most sheltered and darkened of rooms or something rather like an inside out-of-doors. In my bedroom I had three windows&mdash;one east, one west, and one north to Nauset light.</span></p><p class=\"ppara\"><span class=\"pnum\">4</span><span>. . . I had two oil lamps and various bottle candlesticks to read by, and a fireplace crammed maw-full of driftwood to keep me warm. I have no doubt that the fireplace heating arrangement sounds demented, but it worked, and my fire was more than a source of heat&mdash;it was an elemental presence, a household god, and a friend.</span></p><p class=\"ppara\"><span class=\"pnum\">5</span><span>Using a knapsack, I carried my supplies on my own shoulders. There is no road through the dunes, and, even if there were, no one would have made deliveries. West of the dunes, it is true, there exists a kind of trail on which Fords<sup>2</sup> may venture, but even the most experienced of the villagers are wary of it and tell of being mired there or stuck in the sand. Nevertheless, my lumber came by this trail, and now and then I could get my oil cans carried down by a neighbour who had a horse and cart. These helps, however, were but occasional, and I counted myself fortunate to have had them at all. My knapsack remained the only ever-ready wagon of the dunes. Twice a week, by arrangement, a friend met me at Nauset Station with a car, took me shopping to Eastham or Orleans, and brought me back again to Nauset. And there I would pack my milk and eggs and butter and rolls&mdash;being very careful as to which was sitting on which&mdash;and strike off down the beach along the breakers.</span></p><p class=\"ppara\"><span class=\"pnum\">6</span><span>The top of the mound I built on stands scarce twenty feet above high-water mark, and only thirty in from the great beach. The coast guards at Nauset, a scant two miles away, were my only neighbours. South lay the farther dunes and a few far-away and lonely gunning camps;<sup>3</sup> the floor of marsh and tide parted me on the west from the village and its distant cottages; the ocean besieged my door. North, and north alone, had I touch with human things. On its solitary dune my house faced the four walls of the world.</span></p><p class=\"ppara\"><span class=\"pnum\">7</span><span>My house completed, and tried and not found wanting by a first Cape Cod year, I went there to spend a fortnight in September. The fortnight ending, I lingered on, and as the year lengthened into autumn, the beauty and mystery of this earth and outer sea so possessed and held me that I could not go. The world to-day is sick to its thin blood for lack of elemental things, for fire before the hands, for water welling from the earth, for air, for the dear earth itself underfoot. In my world of beach and dune these elemental presences lived and had their being, and under their arch there moved an incomparable pageant of nature and the year. The flux and reflux of ocean, the incomings of waves, the gatherings of birds, the pilgrimages of the peoples of the sea, winter and storm, the splendour of autumn and the holiness of spring&mdash;all these were part of the great beach. The longer I stayed, the more eager was I to know this coast and to share its mysterious and elemental life; I found myself free to do so, I had no fear of being alone, I had something of a field naturalist&rsquo;s inclination; presently I made up my mind to remain and try living for a year on Eastham Beach.</span></p><p class=\"pnote\"><sup>1</sup>Fo&rsquo;castle: forecastle, the cramped quarters for the crew in the bow of a ship.</p><p class=\"pnote\"><sup>2</sup>Fords: early automobiles.</p><p class=\"pnote\"><sup>3</sup>gunning camps: small shelters used by duck hunters.</p>"}, "workgangs": {"label": "Work Gangs", "html": "<h3 class=\"ptitle\">Work Gangs</h3><div class=\"byline\">by Carl Sandburg</div><div class=\"stanza\"><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">Box cars run by a mile long.</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">And I wonder what they say to each other</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">When they stop a mile long on a sidetrack.</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">Maybe their chatter goes:</span></div><div class=\"pline\"><span class=\"lnum\">5</span><span style=\"padding-left:2.7em;text-indent:-1.1em\">I came from Fargo with a load of wheat up to the</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">danger line.</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:2.7em;text-indent:-1.1em\">I came from Omaha with a load of shorthorns and</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">they splintered my boards.</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:2.7em;text-indent:-1.1em\">I came from Detroit heavy with a load of flivvers.</span></div><div class=\"pline\"><span class=\"lnum\">10</span><span style=\"padding-left:2.7em;text-indent:-1.1em\">I carried apples from the Hood river last year and this</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">year bunches of bananas from Florida; they look for</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">me with watermelons from Mississippi next year.</span></div></div><div class=\"stanza\"><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">Hammers and shovels of work gangs sleep in shop</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">corners</span></div><div class=\"pline\"><span class=\"lnum\">15</span><span style=\"padding-left:1.1em;text-indent:-1.1em\">when the dark stars come on the sky and the night</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">watchmen walk and look.</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">Then the hammer heads talk to the handles,</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">then the scoops of the shovels talk,</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">how the day&rsquo;s work nicked and trimmed them,</span></div><div class=\"pline\"><span class=\"lnum\">20</span><span style=\"padding-left:1.1em;text-indent:-1.1em\">how they swung and lifted all day,</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">how the hands of the work gangs smelled of hope.</span></div></div><div class=\"stanza\"><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">In the night of the dark stars</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">when the curve of the sky is a work gang handle,</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">in the night on the mile long sidetracks,</span></div><div class=\"pline\"><span class=\"lnum\">25</span><span style=\"padding-left:1.1em;text-indent:-1.1em\">in the night where the hammers and shovels sleep</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">in corners,</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">the night watchmen stuff their pipes with dreams&mdash;</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">and sometimes they doze and don&rsquo;t care for nothin&rsquo;,</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">and sometimes they search their heads for meanings,</span></div><div class=\"pline\"><span class=\"lnum\">30</span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">stories, stars.</span></div></div><div class=\"stanza\"><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">The stuff of it runs like this:</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">A long way we come; a long way to go; long rests and</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">long deep sniffs for our lungs on the way.</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:1.1em;text-indent:-1.1em\">Sleep is a belonging of all; even if all songs are old</span></div><div class=\"pline\"><span class=\"lnum\">35</span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">songs and the singing heart is snuffed out like a</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">switchman&rsquo;s lantern with the oil gone, even if we</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">forget our names and houses in the finish, the secret</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">of sleep is left us, sleep belongs to all, sleep is the first</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">and last and best of all.</span></div></div><div class=\"stanza\"><div class=\"pline\"><span class=\"lnum\">40</span><span style=\"padding-left:1.1em;text-indent:-1.1em\">People singing; people with song mouths connecting</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">with song hearts; people who must sing or die; people</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">whose song hearts break if there is no song mouth;</span></div><div class=\"pline\"><span class=\"lnum\"></span><span style=\"padding-left:4.300000000000001em;text-indent:-1.1em\">these are my people.</span></div></div>"}}, "textOrder": ["beston", "workgangs"], "figs": {}};
+var STORE = "shsat_formA_ela_v1";
+
+var queue = [], idx = 0, answers = {}, pending = null, elapsed = 0;
+var mode = "start", ticker = null, viewText = null, secStart = 0;
+
+var app = document.getElementById("app");
+var bar = document.getElementById("bar");
+var track = document.getElementById("track");
+
+function countWord(){
+  var n = DATA.sections[0].items.length;
+  var w = {10:"Ten",15:"Fifteen",20:"Twenty",25:"Twenty-five",30:"Thirty",
+           31:"Thirty-one",35:"Thirty-five",40:"Forty",50:"Fifty",57:"Fifty-seven"};
+  return w[n] || String(n);
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function fmt(sec){
+  var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+  return h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function key(it){ return it.sec + "-" + it.n; }
+function answered(){ var c=0; for (var k in answers){ if (answers[k]) c++; } return c; }
+
+function ask(head, msg, yesLabel, onYes){
+  var m=document.getElementById("modal");
+  document.getElementById("modal-h").textContent=head;
+  document.getElementById("modal-p").textContent=msg;
+  var yes=document.getElementById("modal-yes"), no=document.getElementById("modal-no");
+  yes.textContent=yesLabel; m.hidden=false; yes.focus();
+  function close(){ m.hidden=true; yes.onclick=null; no.onclick=null; }
+  yes.onclick=function(){ close(); onYes(); };
+  no.onclick=close;
+}
+
+function save(){
+  try{ localStorage.setItem(STORE, JSON.stringify(
+    {idx:idx, answers:answers, elapsed:elapsed, mode:mode,
+     secs:queue.length?uniqSecs():null})); }catch(e){}
+}
+function uniqSecs(){
+  var out=[]; queue.forEach(function(i){ if(out.indexOf(i.sec)<0) out.push(i.sec); }); return out;
+}
+function wipe(){ try{ localStorage.removeItem(STORE); }catch(e){} }
+function tick(){ elapsed++; if (elapsed % 15 === 0) save(); }
+function startTicker(){ if(ticker) clearInterval(ticker); ticker=setInterval(tick,1000); }
+function stopTicker(){ if(ticker){ clearInterval(ticker); ticker=null; } }
+
+function secOf(k){
+  for (var i=0;i<DATA.sections.length;i++) if (DATA.sections[i].key===k) return DATA.sections[i];
+  return null;
+}
+
+/* ---------- text lock state ---------- */
+function lastIdxOfText(tk){
+  var last=-1;
+  for (var i=0;i<queue.length;i++) if (queue[i].text===tk) last=i;
+  return last;
+}
+function textState(tk){
+  var li=lastIdxOfText(tk);
+  if (li<0) return "none";
+  if (idx>li) return "done";
+  var cur=queue[idx];
+  if (cur && cur.text===tk) return "current";
+  return "future";
+}
+
+function paintChrome(){
+  var showing = (mode==="test");
+  bar.hidden=!showing; track.hidden=!showing;
+  if(!showing) return;
+  var it=queue[idx];
+  document.getElementById("secname").textContent = "· " + secOf(it.sec).label;
+  var secItems=queue.filter(function(q){return q.sec===it.sec;});
+  var done=secItems.filter(function(q){return !!answers[key(q)];}).length;
+  document.getElementById("count").textContent = done+" of "+secItems.length+" answered";
+  document.getElementById("trackbar").style.width = ((idx/queue.length)*100)+"%";
+}
+
+/* ---------- screens ---------- */
+function screenStart(){
+  var sv=null; try{ sv=JSON.parse(localStorage.getItem(STORE)||"null"); }catch(e){}
+  var canResume = !!(sv && sv.mode==="test" && sv.idx>0);
+  return '<div class="wrap"><div class="card">'+
+    '<h1>English Language Arts &mdash; Reading Set</h1>'+
+    '<p class="lede">'+countWord()+' questions, untimed. Questions appear in a fixed order and you '+
+      'cannot return to a question once you move past it.</p>'+
+    '<ul class="rules">'+
+      '<li><b>Reading texts</b><span>Each reading text stays open in a panel beside the '+
+        'questions. Use the tabs to move between texts &mdash; once you finish a text, it '+
+        'closes and cannot be reopened.</span></li>'+
+      '<li><b>Answer choices</b><span>Every question has four choices. The letters '+
+        'alternate A&ndash;D and E&ndash;H, as they do on the real test.</span></li>'+
+      '<li><b>Navigation</b><span>Use the arrow to move to the next question. There is no back '+
+        'button during the test.</span></li>'+
+      '<li><b>Scoring</b><span>No feedback appears while you work. The test is scored '+
+        'automatically as soon as you finish.</span></li>'+
+    '</ul>'+
+    '<div class="actions">'+
+      '<div class="note">Revising/Editing comes first, then three reading texts. '+
+        'Scratch paper and a pencil are allowed.</div>'+
+      '<div class="btns">'+
+        (canResume ? '<button class="btn btn-ghost" id="resume">Resume</button>' : '')+
+        '<button class="btn btn-primary" data-secs="ela">Begin test</button>'+
+      '</div>'+
+    '</div>'+
+  '</div></div>';
+}
+
+function screenSecIntro(){
+  var it=queue[idx], s=secOf(it.sec);
+  var n=queue.filter(function(q){return q.sec===it.sec;}).length;
+  var nTexts = DATA.textOrder.length;
+  var nRE = s.items.filter(function(x){ return !x.text; }).length;
+  var tw = {1:"one text", 2:"two texts", 3:"three texts", 4:"four texts",
+            5:"five texts", 6:"six texts", 7:"seven texts"}[nTexts] ||
+           (nTexts + " texts");
+  var body = '<p class="lede">' +
+      (nRE ? 'This section has two parts. Revising/Editing questions ask you to '+
+             'correct and improve writing. Reading Comprehension questions are '
+           : 'Reading Comprehension questions are ') +
+      'based on ' + tw + ', each shown in a panel beside the questions.</p>';
+  return '<div class="wrap"><div class="card">'+
+    '<div class="eyebrow"><span class="qnum">Section</span></div>'+
+    '<h1>'+s.label+'</h1>'+ body +
+    '<div class="stats"><div class="stat"><div class="k">Questions</div>'+
+      '<div class="v">'+n+'</div></div></div>'+
+    '<div class="actions"><div class="note">Once you begin, you cannot return to an earlier '+
+      'question.</div><div class="btns">'+
+      '<button class="btn btn-primary" id="gosec">Start section</button></div></div>'+
+  '</div></div>';
+}
+
+function choiceRows(it){
+  var rows="";
+  for (var i=0;i<it.choices.length;i++){
+    var c=it.choices[i];
+    rows+='<button class="choice'+(pending===c.l?" on":"")+'" data-letter="'+c.l+'" '+
+          'type="button"><span class="ltr">'+c.l+'</span><span class="ct">'+c.h+'</span></button>';
+  }
+  return '<div class="choices" role="group" aria-label="Answer choices">'+rows+'</div>';
+}
+
+function questionCard(it, isLast){
+  var secItems=queue.filter(function(q){return q.sec===it.sec;});
+  var pos=secItems.indexOf(it)+1;
+  var fig = it.fig ? '<div class="qfig"><img src="'+DATA.figs[it.fig]+'" alt="Figure for this question"></div>' : '';
+  return '<div class="eyebrow">'+
+      '<span class="qnum">Question '+pos+' of '+secItems.length+'</span>'+
+      (it.sec==="ela" && !it.text ? '<span class="badge">Revising / Editing</span>' : '')+
+    '</div>'+
+    fig +
+    '<div class="stem">'+it.stem+'</div>'+
+    choiceRows(it)+
+    '<div class="actions"><div class="note">'+
+      (isLast ? 'Last question. The arrow submits your test.'
+              : 'Once you move on, this question closes.')+'</div>'+
+    '<div class="btns"><button class="arrow'+(isLast?" finish":"")+'" id="next" '+
+      'aria-label="'+(isLast?"Finish test":"Next question")+'" '+
+      'title="'+(isLast?"Finish test":"Next question")+'">'+
+      (isLast?"&#10003;":"&rarr;")+'</button></div></div>';
+}
+
+function passagePane(){
+  var cur=queue[idx];
+  var tabs="";
+  DATA.textOrder.forEach(function(tk){
+    var st=textState(tk);
+    if (st==="none") return;
+    var on = (viewText===tk);
+    tabs+='<button class="ptab'+(on?" on":"")+(st==="done"?" done":"")+'" '+
+          'data-tab="'+tk+'"'+(st==="done"?' aria-disabled="true"':'')+'>'+
+          (st==="done"?'<span class="lk">&#128274;</span>':'')+
+          DATA.texts[tk].label+'</button>';
+  });
+  var notice="";
+  if (viewText && cur.text && viewText!==cur.text){
+    notice='<div class="pnotice"><span>You are previewing another text. '+
+      'The current question is about &ldquo;'+DATA.texts[cur.text].label+'&rdquo;.</span>'+
+      '<button id="backcur">Back to current text</button></div>';
+  }
+  var html = viewText ? DATA.texts[viewText].html : '';
+  return '<section class="pane passage"><div class="ptabs">'+tabs+'</div>'+
+         '<div class="pbody" id="pbody">'+notice+html+'</div></section>';
+}
+
+function screenTest(){
+  var it=queue[idx], isLast=(idx===queue.length-1);
+  if (it.text){
+    return '<div class="wrap wide"><div class="split">'+
+      passagePane()+
+      '<section class="pane qs">'+questionCard(it,isLast)+'</section>'+
+    '</div></div>';
+  }
+  return '<div class="wrap"><div class="card">'+questionCard(it,isLast)+'</div></div>';
+}
+
+/* ---------- results ---------- */
+function scored(){
+  var out={total:{right:0,n:0}, secs:{}, rows:{}, missed:{}};
+  queue.forEach(function(it){
+    var s=it.sec;
+    out.secs[s]=out.secs[s]||{right:0,n:0,blank:0};
+    out.rows[s]=out.rows[s]||"";
+    out.missed[s]=out.missed[s]||[];
+    var a=answers[key(it)], ok=(a===it.answer);
+    out.secs[s].n++; out.total.n++;
+    if(!a) out.secs[s].blank++;
+    if(ok){ out.secs[s].right++; out.total.right++; } else out.missed[s].push(it.n);
+    var secItems=queue.filter(function(q){return q.sec===s;});
+    var pos=secItems.indexOf(it)+1;
+    out.rows[s]+='<tr><td class="q">'+pos+'</td>'+
+      '<td class="'+(a?(ok?"right":"wrong"):"blank")+'">'+(a?a:"&mdash;")+'</td>'+
+      '<td>'+it.answer+'</td>'+
+      '<td>'+(ok?'<span class="right">correct</span>'
+                :'<span class="wrong">'+(a?"incorrect":"blank")+'</span>')+'</td></tr>';
+  });
+  return out;
+}
+
+function resultsText(){
+  var s=scored();
+  var name=(document.getElementById("student")||{}).value||"(no name)";
+  var L=[];
+  L.push("SHSAT Practice - English Language Arts, Reading Set");
+  L.push("Student: "+name);
+  L.push("Date: "+new Date().toLocaleDateString());
+  L.push("Time: "+fmt(elapsed));
+  L.push("");
+  uniqSecs().forEach(function(k){
+    var d=s.secs[k];
+    L.push(secOf(k).label.toUpperCase()+": "+d.right+" / "+d.n+
+           "  ("+Math.round(d.right/d.n*100)+"%)   blank: "+d.blank);
+    L.push("  missed: "+(s.missed[k].length?s.missed[k].join(", "):"none"));
+    L.push("");
+  });
+  if (uniqSecs().length>1)
+    L.push("OVERALL: "+s.total.right+" / "+s.total.n+
+           "  ("+Math.round(s.total.right/s.total.n*100)+"%)");
+  L.push("");
+  uniqSecs().forEach(function(k){
+    L.push("--- "+secOf(k).label+" ---");
+    L.push("Q    Yours   Key");
+    var secItems=queue.filter(function(q){return q.sec===k;});
+    secItems.forEach(function(it,i){
+      var a=answers[key(it)]||"-";
+      var pad=function(v,n){ v=String(v); while(v.length<n) v+=" "; return v; };
+      L.push(pad(i+1,5)+pad(a,8)+pad(it.answer,6)+(a===it.answer?"correct":"INCORRECT"));
+    });
+    L.push("");
+  });
+  return L.join("\n");
+}
+
+function copyResults(){
+  var txt=resultsText();
+  var done=function(){ var n=document.getElementById("mailnote");
+    if(n) n.textContent="Results copied. Paste them into an email or a document."; };
+  function fallback(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta); done();
+    }catch(e){
+      var n=document.getElementById("mailnote");
+      if(n) n.textContent="Copying was blocked here. Download this file and open it in your "+
+          "browser, then try again.";
+    }
+  }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    else fallback();
+  }catch(e){ fallback(); }
+}
+function printSheet(){
+  var name=(document.getElementById("student")||{}).value||"";
+  var slot=document.getElementById("phname");
+  if(slot) slot.textContent = name ? name : "—";
+  try{ window.print(); }catch(e){}
+}
+
+function screenResults(){
+  var s=scored(), secs=uniqSecs();
+  var d=new Date();
+  var head='<div class="printhead"><div class="ph-title">SHSAT Practice &mdash; English Language Arts &middot; Reading Set</div>'+
+    '<div class="ph-meta">Score report &nbsp;&middot;&nbsp; Name: <span id="phname">&mdash;'+
+    '</span> &nbsp;&middot;&nbsp; '+d.toLocaleDateString()+'</div></div>';
+  var stats='<div class="stats">';
+  secs.forEach(function(k){
+    var v=s.secs[k];
+    stats+='<div class="stat"><div class="k">'+secOf(k).label+'</div><div class="v">'+
+      v.right+' / '+v.n+'</div></div>';
+  });
+  if (secs.length>1)
+    stats+='<div class="stat"><div class="k">Overall</div><div class="v">'+
+      s.total.right+' / '+s.total.n+'</div></div>';
+  stats+='<div class="stat"><div class="k">Total time</div><div class="v">'+fmt(elapsed)+
+    '</div></div></div>';
+  var body="";
+  secs.forEach(function(k){
+    body+='<h2>'+secOf(k).label+' &mdash; questions missed</h2>'+
+      '<p class="missed">'+(s.missed[k].length?s.missed[k].join(', ')
+        :'None &mdash; a perfect section.')+'</p>'+
+      '<h2>'+secOf(k).label+' &mdash; question by question</h2>'+
+      '<table class="sheet"><thead><tr><th>Q</th><th>Yours</th><th>Key</th><th>Result</th>'+
+      '</tr></thead><tbody>'+s.rows[k]+'</tbody></table>';
+  });
+  return '<div class="wrap"><div class="card">'+ head +
+    '<h1 class="noprint">Test complete</h1>'+
+    '<p class="lede noprint">Your test has been scored. Add a name below if you want it on '+
+      'to send or print the report.</p>'+
+    '<div class="namefield noprint"><label for="student">Student name</label>'+
+      '<input id="student" type="text" autocomplete="off" placeholder="Optional"></div>'+
+
+    stats + body +
+    '<div class="actions noprint"><div class="note" id="mailnote">Email opens your mail app '+
+      'with the report filled in; you still press send.</div>'+
+    '<div class="btns">'+
+      '<button class="btn btn-ghost" id="restart">Start over</button>'+
+      '<button class="btn btn-ghost" id="copy">Copy results</button>'+
+      '<button class="btn btn-ghost" id="print">Save as PDF</button>'+
+
+    '</div></div>'+
+  '</div></div>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  if (mode==="start")        app.innerHTML=screenStart();
+  else if (mode==="secintro")app.innerHTML=screenSecIntro();
+  else if (mode==="test")    app.innerHTML=screenTest();
+  else                       app.innerHTML=screenResults();
+  paintChrome(); wire();
+  if (mode!=="test") window.scrollTo(0,0);
+}
+
+function wire(){
+  var $=function(i){ return document.getElementById(i); };
+
+  var rs=$("resume"); if (rs) rs.onclick=resumeTest;
+  var picks=app.querySelectorAll("[data-secs]");
+  for (var i=0;i<picks.length;i++){
+    picks[i].onclick=function(){ begin(this.getAttribute("data-secs").split(",")); };
+  }
+  var go=$("gosec");
+  if (go) go.onclick=function(){ mode="test"; syncView(); render(); };
+
+  var cs=app.querySelectorAll(".choice[data-letter]");
+  for (var j=0;j<cs.length;j++){
+    cs[j].onclick=function(){ pending=this.getAttribute("data-letter"); render(); };
+  }
+  var nx=$("next"); if (nx) nx.onclick=advance;
+
+  var tabs=app.querySelectorAll(".ptab[data-tab]");
+  for (var t=0;t<tabs.length;t++){
+    tabs[t].onclick=function(){
+      var tk=this.getAttribute("data-tab");
+      if (textState(tk)==="done"){
+        ask("That text is closed",
+            "You have already finished the questions for “"+DATA.texts[tk].label+
+            "”, so it cannot be reopened.", "OK", function(){});
+        return;
+      }
+      viewText=tk; render();
+    };
+  }
+  var bc=$("backcur");
+  if (bc) bc.onclick=function(){ viewText=queue[idx].text; render(); };
+
+  var pr=$("print"); if (pr) pr.onclick=printSheet;
+  var cp=$("copy"); if (cp) cp.onclick=copyResults;
+  var st=$("student");
+  if (st) st.oninput=function(){
+    var s=$("phname"); if(s) s.textContent=this.value?this.value:"—"; };
+  var rs=$("restart");
+  if (rs) rs.onclick=function(){
+    ask("Start over?","This clears every answer and returns you to the start screen.",
+        "Start over", function(){
+      wipe(); queue=[]; idx=0; answers={}; pending=null; elapsed=0;
+      viewText=null; mode="start"; stopTicker(); render();
+    });
+  };
+}
+
+function syncView(){
+  var it=queue[idx];
+  viewText = it && it.text ? it.text : null;
+}
+
+function resumeTest(){
+  var sv=null; try{ sv=JSON.parse(localStorage.getItem(STORE)||"null"); }catch(e){}
+  if (!sv){ begin(["ela"]); return; }
+  queue=[]; var s=secOf("ela");
+  if (s) s.items.forEach(function(it){ queue.push(it); });
+  answers = sv.answers || {};
+  idx = Math.min(sv.idx || 0, queue.length - 1);
+  elapsed = typeof sv.elapsed === "number" ? sv.elapsed : 0;
+  pending = answers[key(queue[idx])] || null;
+  mode="test"; syncView(); startTicker(); render();
+}
+
+function begin(secKeys){
+  wipe();
+  queue=[]; answers={}; idx=0; elapsed=0; pending=null;
+  secKeys.forEach(function(k){
+    var s=secOf(k);
+    if (s) s.items.forEach(function(it){ queue.push(it); });
+  });
+  secStart=0; mode="secintro"; syncView(); startTicker(); render();
+}
+
+function advance(){
+  var it=queue[idx];
+  if (pending) answers[key(it)]=pending;
+  if (idx===queue.length-1){
+    ask("Finish the test?",
+        "You will see your full score report. You cannot return to the questions.",
+        "Finish test", finish);
+    return;
+  }
+  var prevSec=it.sec;
+  idx++;
+  pending = answers[key(queue[idx])] || null;
+  syncView();
+  save();
+  if (queue[idx].sec!==prevSec) mode="secintro";
+  render();
+  if (mode==="test") window.scrollTo(0,0);
+}
+
+function finish(){ stopTicker(); mode="results"; save(); render(); }
+
+document.addEventListener("keydown", function(e){
+  if (mode!=="test") return;
+  var it=queue[idx];
+  var k=e.key.toUpperCase();
+  for (var i=0;i<it.choices.length;i++){
+    if (it.choices[i].l===k){ pending=k; render(); return; }
+  }
+  if (e.key==="Enter") advance();
+});
+
+render();
+})();
+</script>
+</body>
+</html>
